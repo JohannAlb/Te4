@@ -156,7 +156,7 @@ class DungeonWorld {
 
     while (true) {
       // loops until ecery node is added
-      pCurrTreeNode = this.treeRoot
+      pCurrTreeNode = this.treeRoot;
 
       while (true) {
         // loops until the node is added
@@ -177,9 +177,20 @@ class DungeonWorld {
         }
       }
 
-      pCurrSortNode = ram[pCurrSortNode].pNext
+      pCurrSortNode = ram[pCurrSortNode].pNext;
       if (pCurrSortNode === null) {
         break;
+      }
+    }
+  }
+
+  findSafestRoom() {
+    let pCurrRoom = this.treeRoot;
+    while (true) {
+      if (ram[pCurrRoom].pLeft !== null) {
+        pCurrRoom = ram[pCurrRoom].pLeft;
+      } else {
+        return ram[pCurrRoom];
       }
     }
   }
@@ -201,3 +212,4 @@ world1.printCorridor();
 // world1.deleteTail();
 // world1.printCorridor(true);
 world1.buildCatacombTree();
+console.log("\nSafest room: \n", world1.findSafestRoom())
