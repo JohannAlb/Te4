@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatcher Visualizer</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --text: #1b1f24;
+    --muted: #6b7280;
+    --border: #e3e6ea;
+    --track: #eceef1;
+    --done: #2f9e5b;
+    --accent: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --panel: #171a20;
+      --text: #e6e8eb;
+      --muted: #8b93a1;
+      --border: #262a33;
+      --track: #22262e;
+      --done: #46c17a;
+      --accent: #5b8cff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    padding: 20px 16px 12px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button {
+    font: inherit;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:hover { filter: brightness(1.06); }
+  .speed { display: flex; align-items: center; gap: 6px; color: var(--muted); margin-left: 8px; }
+  .clock { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .clock b { color: var(--text); font-size: 16px; }
+
+  main {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 16px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+  .col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    min-width: 0;
+  }
+  .col h2 { margin: 0; font-size: 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .col h2 .status { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .col h2 .status.finished { color: var(--done); }
+  .blurb { color: var(--muted); font-size: 12px; margin: 2px 0 10px; min-height: 2.8em; }
+
+  .meter-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .meter {
+    display: flex;
+    height: 14px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--track);
+    margin-bottom: 12px;
+  }
+  .meter span { height: 100%; transition: width .25s ease; border-right: 1px solid var(--panel); }
+
+  .rows { display: flex; flex-direction: column; gap: 3px; }
+  .row {
+    display: grid;
+    grid-template-columns: 112px 34px 1fr 54px;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: background .2s, opacity .3s;
+  }
+  .row.active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .row.done { opacity: .55; }
+  .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prio { letter-spacing: -1px; color: var(--muted); font-size: 9px; }
+  .bar { position: relative; height: 10px; background: var(--track); border-radius: 3px; overflow: hidden; }
+  .bar .rem, .bar .slice { position: absolute; top: 0; bottom: 0; transition: left .25s ease, width .25s ease; }
+  .bar .rem { left: 0; opacity: .55; }
+  .bar .slice { opacity: 1; }
+  .row.done .bar .rem { background: var(--done) !important; opacity: .8; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .row.done .num { color: var(--done); }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dispatcher Visualizer</h1>
+  <p class="sub">Each tick, a dispatcher has 200 units of work capacity to spend on the 20 processes. Same starting list, three strategies.</p>
+  <div class="controls">
+    <button id="play" class="primary">Play</button>
+    <button id="step">Step</button>
+    <button id="reset">Reset</button>
+    <label class="speed">Tick
+      <input id="speed" type="range" min="100" max="1500" step="50" value="400">
+      <span id="speedVal">400 ms</span>
+    </label>
+    <div class="clock">Tick <b id="tick">0</b></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--track)"></i>remaining work</span>
+    <span><i style="background:var(--accent)"></i>bright segment = work done this tick</span>
+    <span><i style="background:var(--done)"></i>finished</span>
+  </div>
+</header>
+<main id="board"></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

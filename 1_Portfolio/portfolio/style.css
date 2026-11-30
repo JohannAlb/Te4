@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+header,
+main,
+footer {
+    max-width: 1000px;
+    margin: auto;
+    padding: 1rem 2rem;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav li {
+    display: inline;
+    margin-right: 1rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: #000;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+article {
+    margin-bottom: 1rem;
+}
+
+button {
+    font-family: Inter, Arial, sans-serif;
+    font-size: 16px;
+    background: #f8f8f8;
+    color: inherit;
+    border: 1px solid #ccc;
+    border-radius: 0.3rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+body.dark {
+    background: #222;
+    color: white;
+}
+
+body.dark a {
+    color: white;
+}
+
+body.dark button {
+    background: #111;
+    color: white;
+    border-color: #666;
+}

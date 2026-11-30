@@ -1,0 +1,24 @@
+{
+  "name": "test1",
+  "type": "module",
+  "scripts": {
+    "run": "bun src/index.ts",
+    "studio": "drizzle-kit studio",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "pull": "drizzle-kit pull"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "1.0.0-rc.4",
+    "hono": "^4.13.8",
+    "pg": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "1.0.0-rc.4",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.2"
+  }
+}

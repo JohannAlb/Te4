@@ -1,0 +1,95 @@
+/* ---------- Base ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100dvh;
+    background-color: black;
+}
+
+/* ---------- Header ---------- */
+
+.kanban-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1rem 0;
+}
+
+/* ---------- Board ---------- */
+
+.kanban-cont {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(220px, 1fr);
+    align-items: start;
+    gap: 1rem;
+    padding: 1rem;
+    overflow-x: auto;
+}
+
+/* ---------- Column ---------- */
+
+.kanban-col {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    background-color: #181818;
+    border: 1px solid #333;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.kanban-tasks {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+}
+
+/* ---------- Card ---------- */
+
+.kanban-ticket {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 0.5rem;
+    background-color: #333;
+    border: 1px solid #484848;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.kanban-ticket-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* ---------- Forms and buttons ---------- */
+
+.add-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Without a dark background, the global white text would be white on white */
+input,
+button {
+    background-color: #222;
+    border: 1px solid #484848;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.add-form input {
+    flex: 1;
+}
+
+button {
+    cursor: pointer;
+}
