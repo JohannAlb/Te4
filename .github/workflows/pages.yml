@@ -1,0 +1,62 @@
+name: Test and deploy demos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test dispatcher
+        working-directory: 7_module-seven/dispatcher
+        run: pnpm install --frozen-lockfile && pnpm test
+
+      - name: Test and build kanban
+        working-directory: 2_kanban/kanban-1
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm exec tsc
+          pnpm exec vite build --base=./
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp site/index.html _site/
+          cp -r 7_module-seven/dispatcher/visualizer _site/dispatcher
+          rm -f _site/dispatcher/serve.ps1
+          cp -r 2_kanban/kanban-1/dist _site/kanban
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
