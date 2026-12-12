@@ -1,0 +1,12 @@
+{
+  "name": "dispatcher",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "serve": "npx serve visualizer"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
