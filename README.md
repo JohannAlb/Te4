@@ -31,7 +31,7 @@ A five-column kanban board in TypeScript with Vite.
 
 ### Databases · [`3_database`](3_database)
 
-Postgres in Docker Compose with Drizzle ORM schemas and migrations. `sellingspices` models a small shop (customers, products, sales and sale lines) with foreign keys between them.
+Postgres in Docker Compose with Drizzle ORM schemas and migrations. `eshop-db` models a small online shop (customers, products, sales and sale lines) with foreign keys between them.
 
 ## Everything else
 
@@ -39,7 +39,7 @@ Postgres in Docker Compose with Drizzle ORM schemas and migrations. `sellingspic
 | --- | --- |
 | `0_Theory/binary_converter` | Number base converter in TypeScript |
 | `1_Portfolio` | Early HTML/CSS exercises: semantic HTML and a first portfolio page |
-| `3_database/*` | Drizzle + Postgres exercises (`test1`, `mig-import-1`, `zimon-db`, `sellingspices`) |
+| `3_database/*` | Drizzle + Postgres exercises (`test1`, `mig-import-1`, `zimon-db`, `eshop-db`) |
 | `test/2026-11-30` | Timed test: doubly linked list and binary search tree over a simulated RAM array (pointers as indices) |
 
 ## Tools

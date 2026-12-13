@@ -1,5 +1,5 @@
 {
-  "name": "sellingspices",
+  "name": "eshop-db",
   "module": "index.ts",
   "type": "module",
   "scripts": {
