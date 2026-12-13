@@ -1,5 +1,5 @@
 {
-  "name": "sellingspices",
+  "name": "zimon-db",
   "module": "index.ts",
   "type": "module",
   "scripts": {
