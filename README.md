@@ -29,14 +29,6 @@ A five-column kanban board in TypeScript with Vite.
 - Tests: `cd 2_kanban/kanban-1 && pnpm install && pnpm test` (Vitest).
 - [Try it live](https://johannalb.github.io/Te4/kanban/)
 
-### Todo REST API · [`4_Backend/BackendTemplate`](4_Backend/BackendTemplate)
-
-An Express 5 + MariaDB backend with a small vanilla JS front end.
-
-- `GET`, `POST`, `PATCH /:id` and `DELETE /:id` on `/api/todos`, with input validation and parameterized SQL.
-- Security headers with helmet, a central error handler, and `app.js` kept separate from `server.js` so the app can be tested without starting a server.
-- Setup: copy `.env.example` to `.env`, create the database as described in the project readme (Swedish), then `npm install && npm run dev`.
-
 ### Databases · [`3_database`](3_database)
 
 Postgres in Docker Compose with Drizzle ORM schemas and migrations. `sellingspices` models a small shop (customers, products, sales and sale lines) with foreign keys between them.
@@ -52,7 +44,7 @@ Postgres in Docker Compose with Drizzle ORM schemas and migrations. `sellingspic
 
 ## Tools
 
-TypeScript, JavaScript, HTML/CSS, Vite, Vitest, Node.js, Bun, pnpm, Express, MariaDB, PostgreSQL, Docker Compose, Drizzle ORM, GitHub Actions, and Claude Code as an AI pair programmer.
+TypeScript, JavaScript, HTML/CSS, Vite, Vitest, Node.js, Bun, pnpm, PostgreSQL, Docker Compose, Drizzle ORM, GitHub Actions, and Claude Code as an AI pair programmer.
 
 ## Contact
 
