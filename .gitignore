@@ -17,3 +17,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Kept locally only, not published (portfolio)
+1_Portfolio/
